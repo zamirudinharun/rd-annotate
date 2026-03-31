@@ -1,0 +1,381 @@
+Mar-16 12:54:59.872 [main] DEBUG nextflow.cli.Launcher - $> nextflow main.nf --igenomes_ignore true -c nextflow.config -profile docker --max_cpus 8 --max_memory 30GB -params-file nf-params_WGS_genome.json -w 60207401978/work/
+Mar-16 12:54:59.913 [main] DEBUG nextflow.cli.CmdRun - N E X T F L O W  ~  version 25.10.3
+Mar-16 12:54:59.924 [main] DEBUG nextflow.plugin.PluginsFacade - Setting up plugin manager > mode=prod; embedded=false; plugins-dir=/root/.nextflow/plugins; core-plugins: nf-amazon@3.4.3,nf-azure@1.20.2,nf-cloudcache@0.5.0,nf-codecommit@0.5.0,nf-console@1.3.0,nf-google@1.23.4,nf-k8s@1.2.2,nf-tower@1.17.4,nf-wave@1.16.1
+Mar-16 12:54:59.938 [main] INFO  o.pf4j.DefaultPluginStatusProvider - Enabled plugins: []
+Mar-16 12:54:59.939 [main] INFO  o.pf4j.DefaultPluginStatusProvider - Disabled plugins: []
+Mar-16 12:54:59.940 [main] INFO  org.pf4j.DefaultPluginManager - PF4J version 3.12.0 in 'deployment' mode
+Mar-16 12:54:59.948 [main] DEBUG nextflow.util.RetryConfig - Missing nextflow session - using default retry config
+Mar-16 12:55:00.021 [main] INFO  org.pf4j.AbstractPluginManager - No plugins
+Mar-16 12:55:00.039 [main] DEBUG nextflow.config.ConfigBuilder - Found config local: /home/user2/Downloads/rd-snv-annotate/nextflow.config
+Mar-16 12:55:00.040 [main] DEBUG nextflow.config.ConfigBuilder - User config file: /home/user2/Downloads/rd-snv-annotate/nextflow.config
+Mar-16 12:55:00.041 [main] DEBUG nextflow.config.ConfigBuilder - Parsing config file: /home/user2/Downloads/rd-snv-annotate/nextflow.config
+Mar-16 12:55:00.041 [main] DEBUG nextflow.config.ConfigBuilder - Parsing config file: /home/user2/Downloads/rd-snv-annotate/nextflow.config
+Mar-16 12:55:00.053 [main] DEBUG nextflow.config.ConfigBuilder - Applying config profile: `docker`
+Mar-16 12:55:00.584 [main] DEBUG nextflow.config.ConfigBuilder - Applying config profile: `docker`
+Mar-16 12:55:00.686 [main] DEBUG nextflow.config.ConfigBuilder - Available config profiles: [gitpod, debug, shifter, mamba, charliecloud, apptainer, conda, singularity, arm, docker, podman]
+Mar-16 12:55:00.706 [main] DEBUG nextflow.plugin.PluginsFacade - Plugins declared=[nf-validation@1.1.3]
+Mar-16 12:55:00.707 [main] DEBUG nextflow.plugin.PluginsFacade - Plugins default=[]
+Mar-16 12:55:00.707 [main] DEBUG nextflow.plugin.PluginsFacade - Plugins resolved requirement=[nf-validation@1.1.3]
+Mar-16 12:55:01.670 [main] DEBUG n.plugin.HttpPluginRepository - Registry request: https://registry.nextflow.io/api/v1/plugins/dependencies?plugins=nf-validation%401.1.3&nextflowVersion=25.10.3
+- code: 200
+- body: {"plugins":[{"id":"nf-validation","releases":[{"version":"1.1.3","url":"https://registry.nextflow.io/api/v1/plugins/nf-validation/1.1.3/download/nf-validation-1.1.3.zip","date":"2023-11-21T10:34:48.682432Z","sha512sum":"673e998b83f21315b1f465d3d1609806428518955c174155a1e14a1c410ed9e7c84034b849780567a1a6254f8e6b9bdbb87b1939e5a8f754ff2268e5809bf77e","requires":">=22.10.0","dependsOn":[],"status":"PUBLISHED"}],"projectUrl":"https://github.com/nextflow-io/nf-validation","provider":"nextflow"}]}
+Mar-16 12:55:01.694 [main] DEBUG nextflow.plugin.PluginUpdater - Installing plugin nf-validation version: 1.1.3
+Mar-16 12:55:01.698 [main] INFO  org.pf4j.AbstractPluginManager - Plugin 'nf-validation@1.1.3' resolved
+Mar-16 12:55:01.698 [main] INFO  org.pf4j.AbstractPluginManager - Start plugin 'nf-validation@1.1.3'
+Mar-16 12:55:01.702 [main] DEBUG nextflow.plugin.BasePlugin - Plugin started nf-validation@1.1.3
+Mar-16 12:55:01.710 [main] DEBUG n.secret.LocalSecretsProvider - Secrets store: /root/.nextflow/secrets/store.json
+Mar-16 12:55:01.711 [main] DEBUG nextflow.secret.SecretsLoader - Discovered secrets providers: [nextflow.secret.LocalSecretsProvider@4d354a3e] - activable => nextflow.secret.LocalSecretsProvider@4d354a3e
+Mar-16 12:55:01.712 [main] DEBUG nextflow.cli.CmdRun - Applied DSL=2 from script declaration
+Mar-16 12:55:01.719 [main] DEBUG nextflow.cli.CmdRun - Launching `main.nf` [determined_ride] DSL2 - revision: 8314e1be31
+Mar-16 12:55:01.747 [main] DEBUG nextflow.Session - Session UUID: f56483b1-bc9c-4566-abc9-c834f133541f
+Mar-16 12:55:01.748 [main] DEBUG nextflow.Session - Run name: determined_ride
+Mar-16 12:55:01.748 [main] DEBUG nextflow.Session - Executor pool size: 20
+Mar-16 12:55:01.752 [main] DEBUG nextflow.file.FilePorter - File porter settings maxRetries=3; maxTransfers=50; pollTimeout=null
+Mar-16 12:55:01.755 [main] DEBUG nextflow.util.ThreadPoolBuilder - Creating thread pool 'FileTransfer' minSize=10; maxSize=60; workQueue=LinkedBlockingQueue[-1]; allowCoreThreadTimeout=false
+Mar-16 12:55:01.763 [main] DEBUG nextflow.cli.CmdRun - 
+  Version: 25.10.3 build 10983
+  Created: 22-01-2026 15:34 UTC (23:34 MYST)
+  System: Linux 6.8.0-101-generic
+  Runtime: Groovy 4.0.28 on OpenJDK 64-Bit Server VM 21.0.10+7-Ubuntu-122.04
+  Encoding: UTF-8 (UTF-8)
+  Process: 99781@user2-LPC2 [127.0.1.1]
+  CPUs: 20 - Mem: 31.1 GB (17.7 GB) - Swap: 0 (0)
+Mar-16 12:55:01.772 [main] DEBUG nextflow.Session - Work-dir: /home/user2/Downloads/rd-snv-annotate/60207401978/work [ext2/ext3]
+Mar-16 12:55:01.786 [main] DEBUG nextflow.executor.ExecutorFactory - Extension executors providers=[]
+Mar-16 12:55:01.791 [main] DEBUG nextflow.Session - Observer factory (v2): LinObserverFactory
+Mar-16 12:55:01.792 [main] DEBUG nextflow.Session - Observer factory (v2): DefaultObserverFactory
+Mar-16 12:55:01.827 [main] DEBUG nextflow.cache.CacheFactory - Using Nextflow cache factory: nextflow.cache.DefaultCacheFactory
+Mar-16 12:55:01.834 [main] DEBUG nextflow.util.CustomThreadPool - Creating default thread pool > poolSize: 21; maxThreads: 1000
+Mar-16 12:55:01.889 [main] DEBUG nextflow.Session - Session start
+Mar-16 12:55:01.893 [main] DEBUG nextflow.trace.TraceFileObserver - Workflow started -- trace file: 60207401978/pipeline_info/execution_trace_2026-03-16_12-55-00.txt
+Mar-16 12:55:01.895 [main] DEBUG nextflow.Session - Using default localLib path: /home/user2/Downloads/rd-snv-annotate/lib
+Mar-16 12:55:01.897 [main] DEBUG nextflow.Session - Adding to the classpath library: /home/user2/Downloads/rd-snv-annotate/lib
+Mar-16 12:55:01.897 [main] DEBUG nextflow.Session - Adding to the classpath library: /home/user2/Downloads/rd-snv-annotate/lib/nfcore_external_java_deps.jar
+Mar-16 12:55:02.062 [main] DEBUG nextflow.script.ScriptRunner - > Launching execution
+Mar-16 12:55:02.065 [main] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `genomes` -- Initialise it to a default value eg. `params.genomes = some_value`
+Mar-16 12:55:02.070 [main] DEBUG nextflow.script.IncludeDef - Loading included plugin extensions with names: [validateParameters:validateParameters, paramsHelp:paramsHelp]; plugin Id: nf-validation
+Mar-16 12:55:02.078 [main] DEBUG nextflow.validation.SchemaValidator - Starting parameters validation
+Mar-16 12:55:02.084 [main] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `vep_filters_scout_fmt` -- Initialise it to a default value eg. `params.vep_filters_scout_fmt = some_value`
+Mar-16 12:55:02.128 [main] WARN  nextflow.validation.SchemaValidator - The following invalid input values have been detected:
+
+* --manifest_bpm: /home/user2/Downloads/Cancer/Reference_files/ASA-24v1-0_E1.bpm
+* --manifest_csv: /home/user2/Downloads/Cancer/Reference_files/new_ASA-24v1-0_E1.extended.csv
+* --clusterfile: /home/user2/Downloads/Cancer/Reference_files/Hereditary_cancer_cluster_file_v2.egt
+
+
+Mar-16 12:55:02.133 [main] DEBUG n.validation.DirectoryPathValidator - S3 paths are not supported by 'DirectoryPathValidator': 's3://ngi-igenomes/igenomes/'
+Mar-16 12:55:02.134 [main] DEBUG nextflow.validation.SchemaValidator - Starting validation: 'input': '/home/user2/Downloads/rd-snv-annotate/samplesheet.csv' with 'assets/schema_input_vcf.json'
+Mar-16 12:55:02.147 [main] DEBUG nextflow.validation.SchemaValidator - Validation passed: 'input': '/home/user2/Downloads/rd-snv-annotate/samplesheet.csv' with 'assets/schema_input_vcf.json'
+Mar-16 12:55:02.147 [main] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `bait_padding` -- Initialise it to a default value eg. `params.bait_padding = some_value`
+Mar-16 12:55:02.147 [main] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `local_genomes` -- Initialise it to a default value eg. `params.local_genomes = some_value`
+Mar-16 12:55:02.148 [main] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `mito_name` -- Initialise it to a default value eg. `params.mito_name = some_value`
+Mar-16 12:55:02.148 [main] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `save_reference` -- Initialise it to a default value eg. `params.save_reference = some_value`
+Mar-16 12:55:02.148 [main] DEBUG nextflow.validation.SchemaValidator - Starting validation: 'vep_plugin_files': '/media/user2/EEC66898C66862B79/reference/vep_files.csv' with 'assets/vep_plugin_files_schema.json'
+Mar-16 12:55:02.152 [main] DEBUG nextflow.validation.SchemaValidator - Validation passed: 'vep_plugin_files': '/media/user2/EEC66898C66862B79/reference/vep_files.csv' with 'assets/vep_plugin_files_schema.json'
+Mar-16 12:55:02.152 [main] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `analysis_type` -- Initialise it to a default value eg. `params.analysis_type = some_value`
+Mar-16 12:55:02.152 [main] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `gens_switch` -- Initialise it to a default value eg. `params.gens_switch = some_value`
+Mar-16 12:55:02.152 [main] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `platform` -- Initialise it to a default value eg. `params.platform = some_value`
+Mar-16 12:55:02.152 [main] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `save_mapped_as_cram` -- Initialise it to a default value eg. `params.save_mapped_as_cram = some_value`
+Mar-16 12:55:02.152 [main] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `skip_cnv_calling` -- Initialise it to a default value eg. `params.skip_cnv_calling = some_value`
+Mar-16 12:55:02.152 [main] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `skip_mt_analysis` -- Initialise it to a default value eg. `params.skip_mt_analysis = some_value`
+Mar-16 12:55:02.152 [main] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `skip_snv_annotation` -- Initialise it to a default value eg. `params.skip_snv_annotation = some_value`
+Mar-16 12:55:02.153 [main] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `skip_sv_annotation` -- Initialise it to a default value eg. `params.skip_sv_annotation = some_value`
+Mar-16 12:55:02.153 [main] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `skip_vep_filter` -- Initialise it to a default value eg. `params.skip_vep_filter = some_value`
+Mar-16 12:55:02.153 [main] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `aligner` -- Initialise it to a default value eg. `params.aligner = some_value`
+Mar-16 12:55:02.153 [main] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `rmdup` -- Initialise it to a default value eg. `params.rmdup = some_value`
+Mar-16 12:55:02.153 [main] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `pcr_amplification` -- Initialise it to a default value eg. `params.pcr_amplification = some_value`
+Mar-16 12:55:02.153 [main] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `variant_caller` -- Initialise it to a default value eg. `params.variant_caller = some_value`
+Mar-16 12:55:02.153 [main] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `variant_type` -- Initialise it to a default value eg. `params.variant_type = some_value`
+Mar-16 12:55:02.153 [main] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `custom_config_version` -- Initialise it to a default value eg. `params.custom_config_version = some_value`
+Mar-16 12:55:02.153 [main] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `custom_config_base` -- Initialise it to a default value eg. `params.custom_config_base = some_value`
+Mar-16 12:55:02.153 [main] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `config_profile_name` -- Initialise it to a default value eg. `params.config_profile_name = some_value`
+Mar-16 12:55:02.153 [main] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `config_profile_description` -- Initialise it to a default value eg. `params.config_profile_description = some_value`
+Mar-16 12:55:02.154 [main] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `config_profile_contact` -- Initialise it to a default value eg. `params.config_profile_contact = some_value`
+Mar-16 12:55:02.154 [main] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `config_profile_url` -- Initialise it to a default value eg. `params.config_profile_url = some_value`
+Mar-16 12:55:02.154 [main] DEBUG nextflow.validation.SchemaValidator - Finishing parameters validation
+Mar-16 12:55:02.338 [main] DEBUG nextflow.script.IncludeDef - Loading included plugin extensions with names: [paramsSummaryLog:paramsSummaryLog, paramsSummaryMap:paramsSummaryMap, fromSamplesheet:fromSamplesheet]; plugin Id: nf-validation
+Mar-16 12:55:02.347 [main] INFO  nextflow.Nextflow - 
+
+-[2m----------------------------------------------------[0m-
+                                        [0;32m,--.[0;30m/[0;32m,-.[0m
+[0;34m        ___     __   __   __   ___     [0;32m/,-._.--~'[0m
+[0;34m  |\ | |__  __ /  ` /  \ |__) |__         [0;33m}  {[0m
+[0;34m  | \| |       \__, \__/ |  \ |___     [0;32m\`-._,-`-,[0m
+                                        [0;32m`._,._,'[0m
+[0;35m  synapsys/idat2vcf v1.0[0m
+-[2m----------------------------------------------------[0m-
+[1mCore Nextflow options[0m
+  [0;34mrunName          : [0;32mdetermined_ride[0m
+  [0;34mcontainerEngine  : [0;32mdocker[0m
+  [0;34mlaunchDir        : [0;32m/home/user2/Downloads/rd-snv-annotate[0m
+  [0;34mworkDir          : [0;32m/home/user2/Downloads/rd-snv-annotate/60207401978/work[0m
+  [0;34mprojectDir       : [0;32m/home/user2/Downloads/rd-snv-annotate[0m
+  [0;34muserName         : [0;32mroot[0m
+  [0;34mprofile          : [0;32mdocker[0m
+  [0;34mconfigFiles      : [0;32m[0m
+
+[1mInput/output options[0m
+  [0;34minput            : [0;32msamplesheet.csv[0m
+  [0;34moutdir           : [0;32m60207401978/[0m
+
+[1mReference file options[0m
+  [0;34mclinvar_cache    : [0;32m/media/user2/EEC66898C66862B79/reference/clinvar_rsid_subset_new.tsv[0m
+  [0;34mphenotype_cache  : [0;32m/media/user2/EEC66898C66862B79/reference/ClinVarVCVRelease_2025-0601.xml[0m
+  [0;34mfai              : [0;32m/home/user2/Downloads/refgenome/hg19-nochr/Homo_sapiens_assembly19.fa.fai[0m
+  [0;34mfasta            : [0;32m/home/user2/Downloads/refgenome/hg19-nochr/Homo_sapiens_assembly19.fa[0m
+  [0;34mgenome           : [0;32mGRCh37[0m
+  [0;34mgnomad_af        : [0;32m/media/user2/EEC66898C66862B79/reference/gnomad_reformated_hg19.tab.gz[0m
+  [0;34migenomes_base    : [0;32ms3://ngi-igenomes/igenomes/[0m
+  [0;34migenomes_ignore  : [0;32mtrue[0m
+  [0;34mvep_cache        : [0;32m/media/user2/EEC66898C66862B79/reference/vep_cache_and_plugins/[0m
+  [0;34mvep_plugin_files : [0;32m/media/user2/EEC66898C66862B79/reference/vep_files.csv[0m
+
+[1mAnnotation options[0m
+  [0;34mvep_cache_version: [0;32m112[0m
+
+[1mMax job request options[0m
+  [0;34mmax_cpus         : [0;32m8[0m
+  [0;34mmax_memory       : [0;32m30GB[0m
+
+!! Only displaying parameters that differ from the pipeline defaults !!
+-[2m----------------------------------------------------[0m-
+If you use synapsys/idat2vcf for your analysis please cite:
+
+* The nf-core framework
+  https://doi.org/10.1038/s41587-020-0439-x
+
+* Software dependencies
+  https://github.com/synapsys/idat2vcf/blob/master/CITATIONS.md
+
+Mar-16 12:55:04.673 [main] DEBUG nextflow.validation.SchemaValidator - Starting validation: 'samplesheet.csv' with 'assets/schema_input_vcf.json'
+Mar-16 12:55:04.676 [main] DEBUG nextflow.validation.SchemaValidator - Validation passed: 'samplesheet.csv' with 'assets/schema_input_vcf.json'
+Mar-16 12:55:04.729 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withLabel:process_single` matches labels `process_single` for process with name NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:PREPARE_INDICES:TABIX_TABIX
+Mar-16 12:55:04.732 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: null
+Mar-16 12:55:04.733 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Mar-16 12:55:04.738 [main] DEBUG nextflow.executor.Executor - [warm up] executor > local
+Mar-16 12:55:04.742 [main] DEBUG n.processor.LocalPollingMonitor - Creating local task monitor for executor 'local' > cpus=20; memory=31.1 GB; capacity=20; pollInterval=100ms; dumpInterval=5m
+Mar-16 12:55:04.743 [main] DEBUG n.processor.TaskPollingMonitor - >>> barrier register (monitor: local)
+Mar-16 12:55:04.754 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:PREPARE_INDICES:TABIX_TABIX': maxForks=0; fair=false; array=0
+Mar-16 12:55:04.777 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withLabel:process_single` matches labels `process_single` for process with name NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:PREPARE_REFERENCES:SAMTOOLS_FAIDX_GENOME
+Mar-16 12:55:04.780 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:.*PREPARE_REFERENCES:.*` matches process NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:PREPARE_REFERENCES:SAMTOOLS_FAIDX_GENOME
+Mar-16 12:55:04.781 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:.*PREPARE_REFERENCES:SAMTOOLS_FAIDX_GENOME` matches process NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:PREPARE_REFERENCES:SAMTOOLS_FAIDX_GENOME
+Mar-16 12:55:04.782 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: null
+Mar-16 12:55:04.782 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Mar-16 12:55:04.783 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:PREPARE_REFERENCES:SAMTOOLS_FAIDX_GENOME': maxForks=0; fair=false; array=0
+Mar-16 12:55:04.785 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withLabel:process_medium` matches labels `process_medium` for process with name NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:PREPARE_REFERENCES:GATK_SD
+Mar-16 12:55:04.786 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:.*PREPARE_REFERENCES:.*` matches process NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:PREPARE_REFERENCES:GATK_SD
+Mar-16 12:55:04.787 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:.*PREPARE_REFERENCES:GATK_SD` matches process NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:PREPARE_REFERENCES:GATK_SD
+Mar-16 12:55:04.788 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: null
+Mar-16 12:55:04.788 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Mar-16 12:55:04.788 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:PREPARE_REFERENCES:GATK_SD': maxForks=0; fair=false; array=0
+Mar-16 12:55:04.790 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withLabel:process_single` matches labels `process_single` for process with name NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:PREPARE_REFERENCES:GET_CHROM_SIZES
+Mar-16 12:55:04.791 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:.*PREPARE_REFERENCES:.*` matches process NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:PREPARE_REFERENCES:GET_CHROM_SIZES
+Mar-16 12:55:04.792 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: null
+Mar-16 12:55:04.792 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Mar-16 12:55:04.792 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:PREPARE_REFERENCES:GET_CHROM_SIZES': maxForks=0; fair=false; array=0
+Mar-16 12:55:04.796 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withLabel:process_single` matches labels `process_single` for process with name NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:PREPARE_REFERENCES:TABIX_GNOMAD_AF
+Mar-16 12:55:04.797 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:.*PREPARE_REFERENCES:.*` matches process NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:PREPARE_REFERENCES:TABIX_GNOMAD_AF
+Mar-16 12:55:04.798 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:.*PREPARE_REFERENCES:TABIX_GNOMAD_AF` matches process NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:PREPARE_REFERENCES:TABIX_GNOMAD_AF
+Mar-16 12:55:04.798 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: null
+Mar-16 12:55:04.798 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Mar-16 12:55:04.799 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:PREPARE_REFERENCES:TABIX_GNOMAD_AF': maxForks=0; fair=false; array=0
+Mar-16 12:55:04.801 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withLabel:process_single` matches labels `process_single` for process with name NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:PREPARE_REFERENCES:UNTAR_VEP_CACHE
+Mar-16 12:55:04.802 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:.*PREPARE_REFERENCES:.*` matches process NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:PREPARE_REFERENCES:UNTAR_VEP_CACHE
+Mar-16 12:55:04.802 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:.*PREPARE_REFERENCES:UNTAR_VEP_CACHE` matches process NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:PREPARE_REFERENCES:UNTAR_VEP_CACHE
+Mar-16 12:55:04.803 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: null
+Mar-16 12:55:04.803 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Mar-16 12:55:04.803 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:PREPARE_REFERENCES:UNTAR_VEP_CACHE': maxForks=0; fair=false; array=0
+Mar-16 12:55:04.824 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withLabel:process_single` matches labels `process_single` for process with name NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:SCATTER_GENOME:BUILD_BED
+Mar-16 12:55:04.826 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: null
+Mar-16 12:55:04.826 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Mar-16 12:55:04.826 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:SCATTER_GENOME:BUILD_BED': maxForks=0; fair=false; array=0
+Mar-16 12:55:04.828 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withLabel:process_low` matches labels `process_low` for process with name NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:SCATTER_GENOME:GATK4_SPLITINTERVALS
+Mar-16 12:55:04.829 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: null
+Mar-16 12:55:04.829 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Mar-16 12:55:04.830 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:SCATTER_GENOME:GATK4_SPLITINTERVALS': maxForks=0; fair=false; array=0
+Mar-16 12:55:04.851 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withLabel:process_medium` matches labels `process_medium` for process with name NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:ANNOTATE_GENOME_SNVS:BCFTOOLS_ROH
+Mar-16 12:55:04.851 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:.*ANNOTATE_GENOME_SNVS:BCFTOOLS_ROH` matches process NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:ANNOTATE_GENOME_SNVS:BCFTOOLS_ROH
+Mar-16 12:55:04.852 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: null
+Mar-16 12:55:04.852 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Mar-16 12:55:04.853 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:ANNOTATE_GENOME_SNVS:BCFTOOLS_ROH': maxForks=0; fair=false; array=0
+Mar-16 12:55:04.856 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withLabel:process_medium` matches labels `process_medium` for process with name NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:ANNOTATE_GENOME_SNVS:RHOCALL_ANNOTATE
+Mar-16 12:55:04.857 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:.*ANNOTATE_GENOME_SNVS:RHOCALL_ANNOTATE` matches process NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:ANNOTATE_GENOME_SNVS:RHOCALL_ANNOTATE
+Mar-16 12:55:04.858 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: null
+Mar-16 12:55:04.858 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Mar-16 12:55:04.858 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:ANNOTATE_GENOME_SNVS:RHOCALL_ANNOTATE': maxForks=0; fair=false; array=0
+Mar-16 12:55:04.861 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withLabel:process_single` matches labels `process_single` for process with name NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:ANNOTATE_GENOME_SNVS:ZIP_TABIX_ROHCALL
+Mar-16 12:55:04.862 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:.*ANNOTATE_GENOME_SNVS:ZIP_TABIX_ROHCALL` matches process NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:ANNOTATE_GENOME_SNVS:ZIP_TABIX_ROHCALL
+Mar-16 12:55:04.863 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: null
+Mar-16 12:55:04.863 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Mar-16 12:55:04.863 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:ANNOTATE_GENOME_SNVS:ZIP_TABIX_ROHCALL': maxForks=0; fair=false; array=0
+Mar-16 12:55:04.868 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withLabel:process_medium` matches labels `process_medium` for process with name NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:ANNOTATE_GENOME_SNVS:BCFTOOLS_VIEW
+Mar-16 12:55:04.868 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:.*ANNOTATE_GENOME_SNVS:BCFTOOLS_VIEW` matches process NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:ANNOTATE_GENOME_SNVS:BCFTOOLS_VIEW
+Mar-16 12:55:04.869 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: null
+Mar-16 12:55:04.869 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Mar-16 12:55:04.869 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:ANNOTATE_GENOME_SNVS:BCFTOOLS_VIEW': maxForks=0; fair=false; array=0
+Mar-16 12:55:04.872 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withLabel:process_single` matches labels `process_single` for process with name NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:ANNOTATE_GENOME_SNVS:TABIX_BCFTOOLS_VIEW
+Mar-16 12:55:04.874 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: null
+Mar-16 12:55:04.874 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Mar-16 12:55:04.874 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:ANNOTATE_GENOME_SNVS:TABIX_BCFTOOLS_VIEW': maxForks=0; fair=false; array=0
+Mar-16 12:55:04.879 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withLabel:process_medium` matches labels `process_medium` for process with name NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:ANNOTATE_GENOME_SNVS:ENSEMBLVEP_SNV
+Mar-16 12:55:04.880 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:.*ANNOTATE_GENOME_SNVS:ENSEMBLVEP_SNV` matches process NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:ANNOTATE_GENOME_SNVS:ENSEMBLVEP_SNV
+Mar-16 12:55:04.881 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: null
+Mar-16 12:55:04.881 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Mar-16 12:55:04.881 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:ANNOTATE_GENOME_SNVS:ENSEMBLVEP_SNV': maxForks=0; fair=false; array=0
+Mar-16 12:55:04.886 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withLabel:process_single` matches labels `process_single` for process with name NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:ANNOTATE_GENOME_SNVS:TABIX_VEP
+Mar-16 12:55:04.887 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:.*ANNOTATE_GENOME_SNVS:TABIX_VEP` matches process NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:ANNOTATE_GENOME_SNVS:TABIX_VEP
+Mar-16 12:55:04.888 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: null
+Mar-16 12:55:04.888 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Mar-16 12:55:04.889 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:ANNOTATE_GENOME_SNVS:TABIX_VEP': maxForks=0; fair=false; array=0
+Mar-16 12:55:04.895 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withLabel:process_low` matches labels `process_low` for process with name NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:ANNOTATE_GENOME_SNVS:CSVTK_CONCAT
+Mar-16 12:55:04.897 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: null
+Mar-16 12:55:04.897 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Mar-16 12:55:04.898 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:ANNOTATE_GENOME_SNVS:CSVTK_CONCAT': maxForks=0; fair=false; array=0
+Mar-16 12:55:04.901 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withLabel:process_low` matches labels `process_low` for process with name NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:ANNOTATE_GENOME_SNVS:MERGE_VCF_COLUMNS
+Mar-16 12:55:04.902 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: null
+Mar-16 12:55:04.902 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Mar-16 12:55:04.902 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:ANNOTATE_GENOME_SNVS:MERGE_VCF_COLUMNS': maxForks=0; fair=false; array=0
+Mar-16 12:55:04.904 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withLabel:process_single` matches labels `process_single` for process with name NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:ANNOTATE_GENOME_SNVS:TABIX_BCFTOOLS_CONCAT
+Mar-16 12:55:04.905 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:.*ANNOTATE_GENOME_SNVS:TABIX_BCFTOOLS_CONCAT` matches process NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:ANNOTATE_GENOME_SNVS:TABIX_BCFTOOLS_CONCAT
+Mar-16 12:55:04.906 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: null
+Mar-16 12:55:04.906 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Mar-16 12:55:04.906 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:ANNOTATE_GENOME_SNVS:TABIX_BCFTOOLS_CONCAT': maxForks=0; fair=false; array=0
+Mar-16 12:55:04.932 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withLabel:process_single` matches labels `process_single` for process with name NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:CUSTOM_DUMPSOFTWAREVERSIONS
+Mar-16 12:55:04.933 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:CUSTOM_DUMPSOFTWAREVERSIONS` matches process NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:CUSTOM_DUMPSOFTWAREVERSIONS
+Mar-16 12:55:04.934 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: null
+Mar-16 12:55:04.934 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Mar-16 12:55:04.935 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:CUSTOM_DUMPSOFTWAREVERSIONS': maxForks=0; fair=false; array=0
+Mar-16 12:55:04.936 [main] DEBUG nextflow.Session - Config process names validation disabled as requested
+Mar-16 12:55:04.937 [main] DEBUG nextflow.Session - Igniting dataflow network (54)
+Mar-16 12:55:04.941 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:PREPARE_INDICES:TABIX_TABIX
+Mar-16 12:55:04.941 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:PREPARE_REFERENCES:SAMTOOLS_FAIDX_GENOME
+Mar-16 12:55:04.941 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:PREPARE_REFERENCES:GATK_SD
+Mar-16 12:55:04.942 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:PREPARE_REFERENCES:GET_CHROM_SIZES
+Mar-16 12:55:04.942 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:PREPARE_REFERENCES:TABIX_GNOMAD_AF
+Mar-16 12:55:04.942 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:PREPARE_REFERENCES:UNTAR_VEP_CACHE
+Mar-16 12:55:04.942 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:SCATTER_GENOME:BUILD_BED
+Mar-16 12:55:04.942 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:SCATTER_GENOME:GATK4_SPLITINTERVALS
+Mar-16 12:55:04.942 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:ANNOTATE_GENOME_SNVS:BCFTOOLS_ROH
+Mar-16 12:55:04.942 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:ANNOTATE_GENOME_SNVS:RHOCALL_ANNOTATE
+Mar-16 12:55:04.942 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:ANNOTATE_GENOME_SNVS:ZIP_TABIX_ROHCALL
+Mar-16 12:55:04.942 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:ANNOTATE_GENOME_SNVS:BCFTOOLS_VIEW
+Mar-16 12:55:04.942 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:ANNOTATE_GENOME_SNVS:TABIX_BCFTOOLS_VIEW
+Mar-16 12:55:04.942 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:ANNOTATE_GENOME_SNVS:ENSEMBLVEP_SNV
+Mar-16 12:55:04.943 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:ANNOTATE_GENOME_SNVS:TABIX_VEP
+Mar-16 12:55:04.943 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:ANNOTATE_GENOME_SNVS:CSVTK_CONCAT
+Mar-16 12:55:04.943 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:ANNOTATE_GENOME_SNVS:MERGE_VCF_COLUMNS
+Mar-16 12:55:04.943 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:ANNOTATE_GENOME_SNVS:TABIX_BCFTOOLS_CONCAT
+Mar-16 12:55:04.943 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:CUSTOM_DUMPSOFTWAREVERSIONS
+Mar-16 12:55:04.944 [main] DEBUG nextflow.script.ScriptRunner - Parsed script files:
+  Script_2225829838704eb0: /home/user2/Downloads/rd-snv-annotate/subworkflows/local/annotate_genome_snvs.nf
+  Script_d70b7b1de52a1c4f: /home/user2/Downloads/rd-snv-annotate/modules/nf-core/gatk4/preprocessintervals/main.nf
+  Script_da8db77dcc1d474b: /home/user2/Downloads/rd-snv-annotate/modules/nf-core/bcftools/view/main.nf
+  Script_1d0dea3e0e5ad1c7: /home/user2/Downloads/rd-snv-annotate/modules/nf-core/upd/main.nf
+  Script_194b5263715adbda: /home/user2/Downloads/rd-snv-annotate/modules/nf-core/gatk4/bedtointervallist/main.nf
+  Script_c855a4a3eef7502b: /home/user2/Downloads/rd-snv-annotate/modules/nf-core/tabix/bgzip/main.nf
+  Script_9741291bb7fb84e3: /home/user2/Downloads/rd-snv-annotate/subworkflows/local/annotate_consequence_pli.nf
+  Script_9c1d443c0063c26c: /home/user2/Downloads/rd-snv-annotate/modules/nf-core/gatk4/splitintervals/main.nf
+  Script_e89f3ccaf693db2d: /home/user2/Downloads/rd-snv-annotate/modules/nf-core/bwa/index/main.nf
+  Script_37a334a518b395de: /home/user2/Downloads/rd-snv-annotate/modules/nf-core/gatk4/intervallisttools/main.nf
+  Script_11d7a65f1b0faa44: /home/user2/Downloads/rd-snv-annotate/subworkflows/local/generate_clinical_set.nf
+  Script_af113dbd56864188: /home/user2/Downloads/rd-snv-annotate/modules/local/add_most_severe_pli.nf
+  Script_f53572539331d98c: /home/user2/Downloads/rd-snv-annotate/subworkflows/local/annotation/annotate_cadd.nf
+  Script_8ab86255d0e512fe: /home/user2/Downloads/rd-snv-annotate/modules/nf-core/genmod/models/main.nf
+  Script_adef8c7ed9e20abc: /home/user2/Downloads/rd-snv-annotate/modules/nf-core/gatk4/shiftfasta/main.nf
+  Script_a898d9b4a464a97c: /home/user2/Downloads/rd-snv-annotate/subworkflows/local/annotation/annotate_rhocallviz.nf
+  Script_1a1ad9a55706351e: /home/user2/Downloads/rd-snv-annotate/modules/nf-core/gatk4/createsequencedictionary/main.nf
+  Script_9eb44b4a58216425: /home/user2/Downloads/rd-snv-annotate/workflows/variant-annotation.nf
+  Script_59fd339ba611f723: /home/user2/Downloads/rd-snv-annotate/modules/nf-core/genmod/compound/main.nf
+  Script_274156cf92c4a1c4: /home/user2/Downloads/rd-snv-annotate/modules/nf-core/samtools/faidx/main.nf
+  Script_55df193f6b365aa6: /home/user2/Downloads/rd-snv-annotate/subworkflows/local/scatter_genome.nf
+  Script_fbfed5220118c568: /home/user2/Downloads/rd-snv-annotate/modules/nf-core/bcftools/annotate/main.nf
+  Script_d9390d6eca32b31c: /home/user2/Downloads/rd-snv-annotate/modules/local/add_most_severe_consequence.nf
+  Script_8ee2d5ae92f344ac: /home/user2/Downloads/rd-snv-annotate/subworkflows/local/rank_variants.nf
+  Script_7c67480c626f0d5c: /home/user2/Downloads/rd-snv-annotate/modules/nf-core/genmod/annotate/main.nf
+  Script_11e7787c274e744e: /home/user2/Downloads/rd-snv-annotate/modules/local/create_bed_from_fai.nf
+  Script_922d3b1704801c99: /home/user2/Downloads/rd-snv-annotate/modules/nf-core/rhocall/annotate/main.nf
+  Script_8930cea728ac6de7: /home/user2/Downloads/rd-snv-annotate/modules/nf-core/bcftools/concat_tab/main.nf
+  Script_430407ee15544f37: /home/user2/Downloads/rd-snv-annotate/modules/local/get_chrom_sizes.nf
+  Script_2fdcd34cd78be85b: /home/user2/Downloads/rd-snv-annotate/modules/nf-core/ensemblvep/vep/main.nf
+  Script_017af98017803494: /home/user2/Downloads/rd-snv-annotate/modules/nf-core/cadd/main.nf
+  Script_e644fb6da94d4bab: /home/user2/Downloads/rd-snv-annotate/modules/nf-core/untar/main.nf
+  Script_0aa2573610e23815: /home/user2/Downloads/rd-snv-annotate/modules/nf-core/tabix/tabix/main.nf
+  Script_2a969a0c962b1883: /home/user2/Downloads/rd-snv-annotate/modules/nf-core/ensemblvep/filtervep/main.nf
+  Script_2a7fb180cca46f26: /home/user2/Downloads/rd-snv-annotate/modules/nf-core/vcfanno/main.nf
+  Script_76d7c7c26a1e7073: /home/user2/Downloads/rd-snv-annotate/modules/nf-core/gatk4/selectvariants/main.nf
+  Script_d0b8f450f71dfc7a: /home/user2/Downloads/rd-snv-annotate/modules/nf-core/cat/cat/main.nf
+  Script_ad258e03fe211798: /home/user2/Downloads/rd-snv-annotate/modules/nf-core/custom/dumpsoftwareversions/main.nf
+  Script_d6715a92b793b124: /home/user2/Downloads/rd-snv-annotate/modules/nf-core/bwamem2/index/main.nf
+  Script_1c00080d4867dd4b: /home/user2/Downloads/rd-snv-annotate/subworkflows/local/prepare_indices.nf
+  Script_0e0e904e2febf373: /home/user2/Downloads/rd-snv-annotate/modules/nf-core/mergevcfcolumns/main.nf
+  Script_a7f7077ef5d586a9: /home/user2/Downloads/rd-snv-annotate/modules/nf-core/tabix/bgziptabix/main.nf
+  Script_78fcf8a36369d4fe: /home/user2/Downloads/rd-snv-annotate/modules/nf-core/chromograph/main.nf
+  Script_83f990874cb0ef09: /home/user2/Downloads/rd-snv-annotate/modules/nf-core/bcftools/roh/main.nf
+  Script_e4dff7ae637773fe: /home/user2/Downloads/rd-snv-annotate/modules/nf-core/rhocall/viz/main.nf
+  Script_29a1aa1a6e69bf36: /home/user2/Downloads/rd-snv-annotate/main.nf
+  Script_921151eebdf4f400: /home/user2/Downloads/rd-snv-annotate/modules/nf-core/ucsc/wigtobigwig/main.nf
+  Script_2818464aecba50b1: /home/user2/Downloads/rd-snv-annotate/subworkflows/local/prepare_references.nf
+  Script_8eea7053c1dc301b: /home/user2/Downloads/rd-snv-annotate/modules/nf-core/genmod/score/main.nf
+Mar-16 12:55:04.944 [main] DEBUG nextflow.script.ScriptRunner - > Awaiting termination 
+Mar-16 12:55:04.944 [main] DEBUG nextflow.Session - Session await
+Mar-16 12:55:05.036 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Mar-16 12:55:05.038 [Task submitter] INFO  nextflow.Session - [67/e4aa54] Submitted process > NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:PREPARE_INDICES:TABIX_TABIX (60207401978)
+Mar-16 12:55:05.043 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Mar-16 12:55:05.044 [Task submitter] INFO  nextflow.Session - [c0/5c0456] Submitted process > NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:SCATTER_GENOME:BUILD_BED (home)
+Mar-16 12:55:05.048 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Mar-16 12:55:05.049 [Task submitter] INFO  nextflow.Session - [9c/999c81] Submitted process > NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:PREPARE_REFERENCES:TABIX_GNOMAD_AF (media)
+Mar-16 12:55:05.664 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 1; name: NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:PREPARE_INDICES:TABIX_TABIX (60207401978); status: COMPLETED; exit: 1; error: -; workDir: /home/user2/Downloads/rd-snv-annotate/60207401978/work/67/e4aa54117af54e9fd68fa306738ced]
+Mar-16 12:55:05.665 [Task monitor] DEBUG nextflow.util.ThreadPoolBuilder - Creating thread pool 'TaskFinalizer' minSize=10; maxSize=60; workQueue=LinkedBlockingQueue[-1]; allowCoreThreadTimeout=false
+Mar-16 12:55:05.670 [TaskFinalizer-1] DEBUG nextflow.processor.TaskProcessor - Handling unexpected condition for
+  task: name=NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:PREPARE_INDICES:TABIX_TABIX (60207401978); work-dir=/home/user2/Downloads/rd-snv-annotate/60207401978/work/67/e4aa54117af54e9fd68fa306738ced
+  error [nextflow.exception.ProcessFailedException]: Process `NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:PREPARE_INDICES:TABIX_TABIX (60207401978)` terminated with an error exit status (1)
+Mar-16 12:55:05.679 [TaskFinalizer-1] ERROR nextflow.processor.TaskProcessor - Error executing process > 'NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:PREPARE_INDICES:TABIX_TABIX (60207401978)'
+
+Caused by:
+  Process `NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:PREPARE_INDICES:TABIX_TABIX (60207401978)` terminated with an error exit status (1)
+
+
+Command executed:
+
+  tabix  60207401978_one_d_cnn_tranche_filtered_variants.vcf
+  
+  cat <<-END_VERSIONS > versions.yml
+  "NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:PREPARE_INDICES:TABIX_TABIX":
+      tabix: $(echo $(tabix -h 2>&1) | sed 's/^.*Version: //; s/ .*$//')
+  END_VERSIONS
+
+Command exit status:
+  1
+
+Command output:
+  (empty)
+
+Command error:
+  [tabix] the compression of '60207401978_one_d_cnn_tranche_filtered_variants.vcf' is not BGZF
+
+Work dir:
+  /home/user2/Downloads/rd-snv-annotate/60207401978/work/67/e4aa54117af54e9fd68fa306738ced
+
+Container:
+  quay.io/biocontainers/htslib:1.19.1--h81da01d_1
+
+Tip: you can try to figure out what's wrong by changing to the process work dir and showing the script file named `.command.sh`
+Mar-16 12:55:05.688 [TaskFinalizer-1] INFO  nextflow.Session - Execution cancelled -- Finishing pending tasks before exit
+Mar-16 12:55:05.690 [main] DEBUG nextflow.Session - Session await > all processes finished
+Mar-16 12:55:05.692 [Actor Thread 19] DEBUG nextflow.file.SortFileCollector - FileCollector temp dir not removed: null
+Mar-16 12:55:06.677 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 6; name: NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:SCATTER_GENOME:BUILD_BED (home); status: COMPLETED; exit: 0; error: -; workDir: /home/user2/Downloads/rd-snv-annotate/60207401978/work/c0/5c0456e550fff5e89fda529492955a]
+Mar-16 12:55:07.157 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 5; name: NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:PREPARE_REFERENCES:TABIX_GNOMAD_AF (media); status: COMPLETED; exit: 0; error: -; workDir: /home/user2/Downloads/rd-snv-annotate/60207401978/work/9c/999c810c9ec3fa074458feb5abe09a]
+Mar-16 12:55:07.157 [Task monitor] DEBUG n.processor.TaskPollingMonitor - <<< barrier arrives (monitor: local) - terminating tasks monitor poll loop
+Mar-16 12:55:07.157 [main] DEBUG nextflow.Session - Session await > all barriers passed
+Mar-16 12:55:07.199 [TaskFinalizer-3] DEBUG nextflow.processor.TaskProcessor - Process NFCORE_VARIANT_ANNOTATION:VARIANT_ANNOTATION:PREPARE_REFERENCES:TABIX_GNOMAD_AF > Skipping output binding because one or more optional files are missing: fileoutparam<1:1>
+Mar-16 12:55:07.206 [main] DEBUG nextflow.util.ThreadPoolManager - Thread pool 'TaskFinalizer' shutdown completed (hard=false)
+Mar-16 12:55:07.208 [main] INFO  nextflow.Nextflow - -[0;35m[synapsys/idat2vcf][0;31m Pipeline completed with errors[0m-
+Mar-16 12:55:07.212 [main] DEBUG n.trace.WorkflowStatsObserver - Workflow completed > WorkflowStats[succeededCount=2; failedCount=1; ignoredCount=0; cachedCount=0; pendingCount=1; submittedCount=0; runningCount=0; retriesCount=0; abortedCount=0; succeedDuration=1s; failedDuration=616ms; cachedDuration=0ms;loadCpus=0; loadMemory=0; peakRunning=3; peakCpus=3; peakMemory=18 GB; ]
+Mar-16 12:55:07.319 [main] DEBUG nextflow.trace.ReportObserver - Workflow completed -- rendering execution report
+Mar-16 12:55:07.759 [main] DEBUG nextflow.trace.TimelineObserver - Workflow completed -- rendering execution timeline
+Mar-16 12:55:07.812 [main] DEBUG nextflow.trace.TraceFileObserver - Workflow completed -- saving trace file
+Mar-16 12:55:07.816 [main] DEBUG nextflow.cache.CacheDB - Closing CacheDB done
+Mar-16 12:55:07.825 [main] INFO  org.pf4j.AbstractPluginManager - Stop plugin 'nf-validation@1.1.3'
+Mar-16 12:55:07.825 [main] DEBUG nextflow.plugin.BasePlugin - Plugin stopped nf-validation
+Mar-16 12:55:07.825 [main] DEBUG nextflow.util.ThreadPoolManager - Thread pool 'FileTransfer' shutdown completed (hard=false)
+Mar-16 12:55:07.826 [main] DEBUG nextflow.script.ScriptRunner - > Execution complete -- Goodbye

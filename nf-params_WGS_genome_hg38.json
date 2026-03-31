@@ -1,0 +1,19 @@
+{    
+    "input": "samplesheet.csv",
+    "outdir": "Dhiya_non_pass/",
+    
+    "fasta" : "/home/user2/Downloads/refgenome/hg38-nochr/hg38.fa",
+    "fai": "/home/user2/Downloads/refgenome/hg38-nochr/hg38.fa.fai",
+    "manifest_bpm": "/home/user2/Downloads/Cancer/Reference_files/ASA-24v1-0_E1.bpm",
+    "manifest_csv": "/home/user2/Downloads/Cancer/Reference_files/new_ASA-24v1-0_E1.extended.csv",
+    "clusterfile" : "/home/user2/Downloads/Cancer/Reference_files/Hereditary_cancer_cluster_file_v2.egt",
+    
+    "genome": "GRCh38",
+    "vep_cache_version": 112,
+    "vep_cache": "/home/user2/Downloads/hg38/vep_cache_and_plugins",
+    "gnomad_af": "/home/user2/Downloads/hg38/gnomad_reformated_hg38.tab.gz",
+    "vep_plugin_files" : "/home/user2/Downloads/hg38/vep_files.csv",
+    "clinvar_cache" : "/media/user2/EEC66898C66862B79/reference/clinvar_rsid_subset_new.tsv",
+    "phenotype_cache" : "/media/user2/EEC66898C66862B79/reference/ClinVarVCVRelease_2025-0601.xml"
+   
+}
